@@ -21,8 +21,8 @@ Les images admissibles contiennent au moins une instance de `person`, `car` ou
 premiers pour le développement et les 200 suivants pour le test local. Le
 partage est déterministe (pas de graine aléatoire). `data/split_recap.csv`
 conserve ID, fichier, partition et règle de sélection. Les candidats
-quasi-doublons sont signalés par dHash dans `data/quasi_doublons_candidats.csv`
-et doivent être inspectés avant de conclure à leur absence.
+quasi-doublons sont signalés par dHash dans `data/quasi_doublons_candidats.csv` ;
+aucune paire à distance dHash ≤ 4 n'a été trouvée sur les 300 images.
 
 Les images de COCO val servent ici de développement/test local conformément à
 la consigne pédagogique ; elles ne constituent pas un test indépendant du
@@ -51,6 +51,12 @@ les résultats.
   développement (`membre1/mesure.py`).
 - Ressources : maximum RSS observé après les inférences et pic de mémoire CUDA
   allouée, si CUDA est disponible. Le RSS est échantillonné après chaque image.
+- Traitement `iscrowd` : l'évaluation officielle `COCOeval` en mode bbox exclut
+  les régions `iscrowd` des références individuelles et ignore les détections
+  qui leur sont associées selon sa règle officielle ; l'analyse d'erreurs du
+  projet applique en plus un filtre explicite d'intersection sur la détection
+  (IoA ≥ 0,5) et publie le nombre de prédictions ignorées par image. Les
+  régions `iscrowd` ne sont pas comptées comme des instances individuelles.
 - Matériel : `materiel.json` (plateforme, processeurs logiques, RAM, device et
   version torch).
 - Échecs : au moins dix cas observés ou, s'il y en a moins, des réussites
@@ -72,6 +78,20 @@ donne néanmoins le même poids à chaque classe.
 Matériel mesuré : CPU AMD Ryzen 7 PRO 5850U avec Radeon Graphics, 16 processeurs
 logiques, environ 8 Go de RAM exposés au conteneur WSL2, inférence CPU (pas de
 VRAM). Les versions logicielles exactes sont dans `materiel.json`.
+
+## 4.1 Contrôle des cinq images de développement
+
+Les cinq premières images de développement (IDs 139, 724, 785, 872, 885) ont
+été chargées avec leurs boîtes de référence et contrôlées visuellement par
+superposition (`data/inspection_cinq_dev/`). Le CSV
+`membre1/controle_cinq_dev.csv` confirme pour chacune : dimensions cohérentes,
+association image–annotations correcte, catégories limitées à `person`, `car`
+et `dog`, et boîtes positives contenues dans l'image. Les cinq images
+totalisent 14 instances annotées : 13 `person` et 1 `car`, aucune `dog` ;
+aucune anomalie n'est relevée. Le script
+`membre1/verifier_cinq_dev.py` lit directement le JSON COCO et recrée les
+superpositions. La séance exigeait ce contrôle avant les essais ; il est ici
+exécuté et archivé après coup, sans modifier les données.
 
 ## 5. Lecture du compromis
 
@@ -160,6 +180,19 @@ proviennent de préentraînements COCO : la comparaison est pédagogique et ne
 garantit pas une indépendance du test vis-à-vis du préentraînement. Les images,
 annotations, versions de bibliothèques et matériel utilisés sont consignés dans
 les fichiers du projet.
+
+## 7.1 Question de présentation individuelle
+
+**Pourquoi un temps mesuré sur une seule image et sans échauffement peut-il
+être trompeur ?** Un seul passage dépend fortement de la variance du système
+(ordonnancement, cache, charge machine, première allocation mémoire) et ne
+permet pas d'estimer la médiane ni le P90. Sans échauffement, le premier appel
+inclut des coûts non représentatifs : initialisation des noyaux/compilations,
+chargement paresseux de bibliothèques et allocation de mémoire. Un seul
+exemple peut donc surestimer ou sous-estimer le régime établi. Le protocole
+réalise plusieurs passages d'échauffement non comptés, puis mesure chaque image
+des 100 images de développement et rapporte médiane et P90, plus robustes
+qu'une mesure unique.
 
 ## 8. Commandes
 

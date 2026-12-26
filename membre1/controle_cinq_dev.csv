@@ -1,0 +1,6 @@
+image_id,fichier,largeur,hauteur,annotations,person,car,dog,categories_ok,association_ok,problemes,superposition
+139,000000000139.jpg,640,426,2,2,0,0,True,True,,data\inspection_cinq_dev\000000000139.jpg
+724,000000000724.jpg,375,500,1,0,1,0,True,True,,data\inspection_cinq_dev\000000000724.jpg
+785,000000000785.jpg,640,425,1,1,0,0,True,True,,data\inspection_cinq_dev\000000000785.jpg
+872,000000000872.jpg,621,640,2,2,0,0,True,True,,data\inspection_cinq_dev\000000000872.jpg
+885,000000000885.jpg,640,427,8,8,0,0,True,True,,data\inspection_cinq_dev\000000000885.jpg

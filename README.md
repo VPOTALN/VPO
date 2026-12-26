@@ -25,7 +25,10 @@ nécessite une connexion Internet et plusieurs Go d'espace libre. Le profil
 fourni est CPU ; les temps ne sont donc pas comparables à une exécution GPU.
 
 La préparation écrit aussi `data/split_recap.csv` et
-`data/quasi_doublons_candidats.csv` (candidats dHash à vérifier manuellement).
+`data/quasi_doublons_candidats.csv` (aucun candidat dHash à distance ≤ 4 trouvé).
+Le contrôle demandé des cinq premières images de développement avec leurs
+boîtes est dans `membre1/controle_cinq_dev.csv` et
+`data/inspection_cinq_dev/` (script `membre1/verifier_cinq_dev.py`).
 Le tableau combiné AP/latence/effectifs est dans `resultats_detail.csv`. Le
 matériel est décrit dans `materiel.json`. Les temps sont dans
 `resultats_temps.csv`, l'AP50 dans `membre1/ap_test.csv`, et les cas

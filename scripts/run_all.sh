@@ -3,6 +3,7 @@ set -eu
 
 # Exécuter depuis la racine du dépôt, dans un conteneur déjà construit.
 python membre1/preparer_donnees.py
+python membre1/verifier_cinq_dev.py
 
 for model in yolo rcnn; do
   for size in 320 640; do
