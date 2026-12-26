@@ -1,12 +1,26 @@
 \babel@toc {french}{}\relax 
-\contentsline {table}{\numberline {1}{\ignorespaces Classes étudiées et labels COCO correspondants.}}{3}{table.caption.1}%
-\contentsline {table}{\numberline {2}{\ignorespaces Carte d'identité du sous-ensemble COCO utilisé.}}{3}{table.caption.2}%
-\contentsline {table}{\numberline {3}{\ignorespaces Contrôle des cinq premières images de développement.}}{4}{table.caption.3}%
-\contentsline {table}{\numberline {4}{\ignorespaces Systèmes comparés. Aucun réentraînement n'est effectué.}}{5}{table.caption.5}%
-\contentsline {table}{\numberline {5}{\ignorespaces Matériel et versions logicielles effectivement utilisés.}}{7}{table.caption.6}%
-\contentsline {table}{\numberline {6}{\ignorespaces Temps et mémoire mesurés sur les 100 images de développement.}}{8}{table.caption.7}%
-\contentsline {table}{\numberline {7}{\ignorespaces AP50 par classe et AP50 macro sur les 200 images de test local.}}{8}{table.caption.9}%
-\contentsline {table}{\numberline {8}{\ignorespaces Effectifs des classes dans les 200 images de test local.}}{9}{table.caption.11}%
-\contentsline {table}{\numberline {9}{\ignorespaces Images comportant au moins une erreur au seuil de score 0,5 et IoU 0,5 (sur 200 images de test).}}{10}{table.caption.12}%
-\contentsline {table}{\numberline {10}{\ignorespaces Résultats de la politique à deux étapes sur le développement et le test. Les tirets indiquent les valeurs non mesurées pour le développement.}}{11}{table.caption.13}%
-\contentsline {table}{\numberline {11}{\ignorespaces Dix cas d'échec ou limites de YOLO11n-640 sur le test, inspectés visuellement sur les superpositions.}}{12}{table.caption.15}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Classes étudiées et labels COCO correspondants.}}{10}{table.caption.5}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Carte d'identité du sous-ensemble COCO utilisé.}}{11}{table.caption.6}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Contrôle des cinq premières images de développement.}}{11}{table.caption.7}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Systèmes comparés. Aucun réentraînement n'est effectué.}}{16}{table.caption.9}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Matériel et versions logicielles effectivement utilisés.}}{17}{table.caption.10}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Temps et mémoire mesurés sur les 100 images de développement.}}{19}{table.caption.11}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces AP50 par classe et AP50 macro sur les 200 images de test local.}}{20}{table.caption.13}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Effectifs des classes dans les 200 images de test local.}}{20}{table.caption.15}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Images comportant au moins une erreur au seuil de score 0,5 et IoU 0,5 (sur 200 images de test).}}{21}{table.caption.16}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {8.1}{\ignorespaces Résultats de la politique à deux étapes sur le développement et le test. Les tirets indiquent les valeurs non mesurées pour le développement.}}{23}{table.caption.17}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {9.1}{\ignorespaces Dix cas d'échec ou limites de YOLO11n-640 sur le test, inspectés visuellement sur les superpositions.}}{25}{table.caption.19}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

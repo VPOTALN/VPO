@@ -1,10 +1,24 @@
 \babel@toc {french}{}\relax 
-\contentsline {figure}{\numberline {1}{\ignorespaces Pipeline de détection et d'évaluation V47.}}{6}{figure.caption.4}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Temps par image mesurés sur les 100 images de développement : moyenne, médiane et P90. L'axe vertical est logarithmique.}}{8}{figure.caption.8}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Compromis entre qualité (AP50 macro) et latence médiane par image. L'axe des temps est logarithmique ; chaque point correspond à une configuration.}}{9}{figure.caption.10}%
-\contentsline {figure}{\numberline {4}{\ignorespaces AP50 macro de YOLO11n-320 seul et de la politique à deux étapes, sur le développement et sur le test. Le nombre d'images routées est indiqué dans chaque panneau.}}{11}{figure.caption.14}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Exemples de superpositions pour quatre des dix cas d'échec de YOLO11n-640. Boîtes vertes : annotations de référence ; boîtes rouges : prédictions de score $\geq 0{,}5$. La galerie complète est en annexe~\ref {ann:erreurs}.}}{13}{figure.caption.16}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Galerie des cinq images de développement contrôlées.}}{15}{figure.caption.17}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Cas 1 à 4 des dix erreurs de YOLO11n-640.}}{16}{figure.caption.18}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Cas 5 à 8 des dix erreurs de YOLO11n-640.}}{17}{figure.caption.19}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Cas 9 et 10 des dix erreurs de YOLO11n-640.}}{17}{figure.caption.20}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Pipeline de détection et d'évaluation V47.}}{15}{figure.caption.8}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Temps par image mesurés sur les 100 images de développement : moyenne, médiane et P90. L'axe vertical est logarithmique.}}{19}{figure.caption.12}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Compromis entre qualité (AP50 macro) et latence médiane par image. L'axe des temps est logarithmique ; chaque point correspond à une configuration.}}{20}{figure.caption.14}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces AP50 macro de YOLO11n-320 seul et de la politique à deux étapes, sur le développement et sur le test. Le nombre d'images routées est indiqué dans chaque panneau.}}{24}{figure.caption.18}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces Exemples de superpositions pour quatre des dix cas d'échec de YOLO11n-640. Boîtes vertes : annotations de référence ; boîtes rouges : prédictions de score $\geq 0{,}5$. La galerie complète est en annexe~\ref {ann:erreurs}.}}{26}{figure.caption.20}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {A.1}{\ignorespaces Galerie des cinq images de développement contrôlées.}}{30}{figure.caption.21}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {B.1}{\ignorespaces Cas 1 à 4 des dix erreurs de YOLO11n-640.}}{31}{figure.caption.22}%
+\contentsline {figure}{\numberline {B.2}{\ignorespaces Cas 5 à 8 des dix erreurs de YOLO11n-640.}}{32}{figure.caption.23}%
+\contentsline {figure}{\numberline {B.3}{\ignorespaces Cas 9 et 10 des dix erreurs de YOLO11n-640.}}{32}{figure.caption.24}%
+\addvspace {10\p@ }
