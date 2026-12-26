@@ -52,4 +52,4 @@
 \contentsline {chapter}{\numberline {A}Contrôle des cinq images de développement}{30}{appendix.A}%
 \contentsline {chapter}{\numberline {B}Galerie des dix cas d'échec}{31}{appendix.B}%
 \contentsline {chapter}{\numberline {C}Organisation du binôme et commandes de reproduction}{33}{appendix.C}%
-\contentsline {chapter}{Bibliographie}{34}{appendix*.25}%
+\contentsline {chapter}{Bibliographie}{35}{appendix*.25}%

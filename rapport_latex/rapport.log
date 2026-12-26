@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.23)  26 DEC 2026 16:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.23)  26 DEC 2026 20:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1417,7 +1417,7 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 [33
 
-] [34
+] [34] [35
 
 ] (rapport.aux)
  ***********
@@ -1432,11 +1432,11 @@ Package rerunfilecheck Info: File `rapport.out' has not changed.
 (rerunfilecheck)             Checksum: A1B03D510E4DA0F0A6956EBE0F8C6131;10154.
  ) 
 Here is how much of TeX's memory you used:
- 31410 strings out of 467871
- 573727 string characters out of 5419827
- 1261734 words of memory out of 5000000
+ 31409 strings out of 467871
+ 573712 string characters out of 5419827
+ 1261763 words of memory out of 5000000
  59386 multiletter control sequences out of 15000+600000
- 731528 words of font info for 227 fonts, out of 8000000 for 9000
+ 731437 words of font info for 226 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,12n,94p,1006b,1300s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><
@@ -1457,9 +1457,9 @@ ts/type1/public/lm/lmtt10.pfb><C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/lm/lmtt12.pfb><C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/typ
 e1/public/lm/lmtt8.pfb><C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/type1/p
 ublic/lm/lmtti10.pfb>
-Output written on rapport.pdf (35 pages, 2298650 bytes).
+Output written on rapport.pdf (36 pages, 2300085 bytes).
 PDF statistics:
- 698 PDF objects out of 1000 (max. 8388607)
- 151 named destinations out of 1000 (max. 500000)
+ 702 PDF objects out of 1000 (max. 8388607)
+ 152 named destinations out of 1000 (max. 500000)
  55831 words of extra memory for PDF output out of 61914 (max. 10000000)
 
