@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.23)  26 DEC 2026 15:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.23)  26 DEC 2026 16:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -472,6 +472,320 @@ Package: listings 2025/11/14 1.11b (Carsten Heinz)
     but found:
         2025/11/14 1.11b (Carsten Heinz)
     so I'm assuming it got fixed.
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-co
+mmon.tex
+\pgfutil@everybye=\toks38
+\pgfutil@tempdima=\dimen274
+\pgfutil@tempdimb=\dimen275
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-la
+tex.def
+\pgfutil@abb=\box64
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.cod
+e.tex
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.c
+ode.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.co
+de.tex
+\pgfkeys@pathtoks=\toks39
+\pgfkeys@temptoks=\toks40
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeyslib
+raryfiltered.code.tex
+\pgfkeys@tmptoks=\toks41
+))
+\pgf@x=\dimen276
+\pgf@y=\dimen277
+\pgf@xa=\dimen278
+\pgf@ya=\dimen279
+\pgf@xb=\dimen280
+\pgf@yb=\dimen281
+\pgf@xc=\dimen282
+\pgf@yc=\dimen283
+\pgf@xd=\dimen284
+\pgf@yd=\dimen285
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count332
+\c@pgf@countb=\count333
+\c@pgf@countc=\count334
+\c@pgf@countd=\count335
+\t@pgf@toka=\toks42
+\t@pgf@tokb=\toks43
+\t@pgf@tokc=\toks44
+\pgf@sys@id@count=\count336
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-p
+dftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-c
+ommon-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsysso
+ftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count337
+\pgfsyssoftpath@bigbuffer@items=\count338
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsyspr
+otocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.c
+ode.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.te
+x
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.cod
+e.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser.c
+ode.tex
+\pgfmath@dimen=\dimen286
+\pgfmath@count=\count339
+\pgfmath@box=\box65
+\pgfmath@toks=\toks45
+\pgfmath@stack@operand=\toks46
+\pgfmath@stack@operation=\toks47
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.code.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.basic.code.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.trigonometric.code.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.random.code.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.comparison.code.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.base.code.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.round.code.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.misc.code.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.integerarithmetics.code.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.cod
+e.tex)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.co
+de.tex
+\c@pgfmathroundto@lastzeros=\count340
+))
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.tex
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepo
+ints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen287
+\pgf@picmaxx=\dimen288
+\pgf@picminy=\dimen289
+\pgf@picmaxy=\dimen290
+\pgf@pathminx=\dimen291
+\pgf@pathmaxx=\dimen292
+\pgf@pathminy=\dimen293
+\pgf@pathmaxy=\dimen294
+\pgf@xx=\dimen295
+\pgf@xy=\dimen296
+\pgf@yx=\dimen297
+\pgf@yy=\dimen298
+\pgf@zx=\dimen299
+\pgf@zy=\dimen300
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+thconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen301
+\pgf@path@lasty=\dimen302
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+thusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen303
+\pgf@shorten@start@additional=\dimen304
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoresc
+opes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box66
+\pgf@hbox=\box67
+\pgf@layerbox@main=\box68
+\pgf@picture@serial@count=\count341
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregr
+aphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen305
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretr
+ansformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen306
+\pgf@pt@y=\dimen307
+\pgf@pt@temp=\dimen308
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequ
+ick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreob
+jects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+thprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorear
+rows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen309
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoresh
+ade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen310
+\pgf@sys@shading@range@num=\count342
+\pgf@shadingcount=\count343
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreim
+age.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreex
+ternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box69
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorela
+yers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretr
+ansparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+tterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerd
+f.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulesha
+pes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box70
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleplo
+t.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-
+version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen311
+\pgf@nodesepend=\dimen312
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-
+version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.co
+de.tex))
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.te
+x))
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.cod
+e.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen313
+\pgffor@skip=\dimen314
+\pgffor@stack=\toks48
+\pgffor@toks=\toks49
+))
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\t
+ikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrary
+plothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count344
+\pgfplotmarksize=\dimen315
+)
+\tikz@lastx=\dimen316
+\tikz@lasty=\dimen317
+\tikz@lastxsaved=\dimen318
+\tikz@lastysaved=\dimen319
+\tikz@lastmovetox=\dimen320
+\tikz@lastmovetoy=\dimen321
+\tikzleveldistance=\dimen322
+\tikzsiblingdistance=\dimen323
+\tikz@figbox=\box71
+\tikz@figbox@bg=\box72
+\tikz@tempbox=\box73
+\tikz@tempbox@bg=\box74
+\tikztreelevel=\count345
+\tikznumberofchildren=\count346
+\tikznumberofcurrentchild=\count347
+\tikz@fig@count=\count348
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulemat
+rix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count349
+\pgfmatrixcurrentcolumn=\count350
+\pgf@matrix@numberofcolumns=\count351
+)
+\tikz@expandcount=\count352
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/l
+ibraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/l
+ibraries\tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrary
+arrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen324
+\pgfarrowlength=\dimen325
+\pgfarrowwidth=\dimen326
+\pgfarrowlinewidth=\dimen327
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/l
+ibraries\tikzlibrarybabel.code.tex
+File: tikzlibrarybabel.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
 
@@ -515,15 +829,15 @@ Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
 ))
-\c@section@level=\count332
+\c@section@level=\count353
 ) (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.st
 y
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen274
-\Hy@linkcounter=\count333
-\Hy@pagecounter=\count334
+\@linkdim=\dimen328
+\Hy@linkcounter=\count354
+\Hy@pagecounter=\count355
  (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
@@ -532,7 +846,7 @@ Now handling font encoding PD1 ...
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count335
+\Hy@SavedSpaceFactor=\count356
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
@@ -546,14 +860,14 @@ Package hyperref Info: Plain pages OFF on input line 4210.
 Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
-\c@Hy@tempcnt=\count336
+\c@Hy@tempcnt=\count357
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
-\XeTeXLinkMargin=\dimen275
+\XeTeXLinkMargin=\dimen329
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -563,9 +877,9 @@ y
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count337
-\Field@Width=\dimen276
-\Fld@charsize=\dimen277
+\Fld@menulength=\count358
+\Field@Width=\dimen330
+\Fld@charsize=\dimen331
 Package hyperref Info: Hyper figures OFF on input line 6078.
 Package hyperref Info: Link nesting OFF on input line 6083.
 Package hyperref Info: Hyper index ON on input line 6086.
@@ -573,15 +887,15 @@ Package hyperref Info: backreferencing OFF on input line 6093.
 Package hyperref Info: Link coloring OFF on input line 6098.
 Package hyperref Info: Link coloring with OCG OFF on input line 6103.
 Package hyperref Info: PDF/A mode OFF on input line 6108.
-\Hy@abspage=\count338
-\c@Item=\count339
-\c@Hfootnote=\count340
+\Hy@abspage=\count359
+\c@Item=\count360
+\c@Hfootnote=\count361
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
  (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
-\Fld@listcount=\count341
-\c@bookmark@seq@number=\count342
+\Fld@listcount=\count362
+\c@bookmark@seq@number=\count363
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilech
 eck.sty
@@ -598,11 +912,11 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 Package french3.ldf Info: Setting StandardItemizeEnv=true for
 (french3.ldf)             compatibility with enumitem package,
-(french3.ldf)             reported on input line 76.
+(french3.ldf)             reported on input line 78.
 Package french3.ldf Info: Setting StandardEnumerateEnv=true for
 (french3.ldf)             compatibility with enumitem package,
-(french3.ldf)             reported on input line 76.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 76
+(french3.ldf)             reported on input line 78.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 78
 .
  (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -610,39 +924,39 @@ File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex
 .def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count343
+\l__color_backend_stack_int=\count364
 ) (rapport.aux
 Package babel Info: 'french' activates 'french' shorthands.
 (babel)             Reported on input line 11.
 )
 \openout1 = `rapport.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Info: Redefining \degres on input line 76.
-LaTeX Info: Redefining \microtypecontext on input line 76.
-Package microtype Info: Applying patch `item' on input line 76.
-Package microtype Info: Applying patch `toc' on input line 76.
-Package microtype Info: Applying patch `eqnum' on input line 76.
-Package microtype Info: Applying patch `footnote' on input line 76.
-Package microtype Info: Applying patch `verbatim' on input line 76.
-LaTeX Info: Redefining \microtypesetup on input line 76.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Info: Redefining \degres on input line 78.
+LaTeX Info: Redefining \microtypecontext on input line 78.
+Package microtype Info: Applying patch `item' on input line 78.
+Package microtype Info: Applying patch `toc' on input line 78.
+Package microtype Info: Applying patch `eqnum' on input line 78.
+Package microtype Info: Applying patch `footnote' on input line 78.
+Package microtype Info: Applying patch `verbatim' on input line 78.
+LaTeX Info: Redefining \microtypesetup on input line 78.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -694,17 +1008,17 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count344
-\scratchdimen=\dimen278
-\scratchbox=\box64
-\nofMPsegments=\count345
-\nofMParguments=\count346
-\everyMPshowfont=\toks38
-\MPscratchCnt=\count347
-\MPscratchDim=\dimen279
-\MPnumerator=\count348
-\makeMPintoPDFobject=\count349
-\everyMPtoPDFconversion=\toks39
+\scratchcounter=\count365
+\scratchdimen=\dimen332
+\scratchbox=\box75
+\nofMPsegments=\count366
+\nofMParguments=\count367
+\everyMPshowfont=\toks50
+\MPscratchCnt=\count368
+\MPscratchDim=\dimen333
+\MPnumerator=\count369
+\makeMPintoPDFobject=\count370
+\everyMPtoPDFconversion=\toks51
 )
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base
 .sty
@@ -720,44 +1034,44 @@ Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-\c@lstlisting=\count350
-Package hyperref Info: Link coloring OFF on input line 76.
+\c@lstlisting=\count371
+Package hyperref Info: Link coloring OFF on input line 78.
  (rapport.out) (rapport.out)
-\@outlinefile=\write3
-\openout3 = `rapport.out'.
+\@outlinefile=\write4
+\openout4 = `rapport.out'.
 
-Package hyperref Info: Option `pageanchor' set `false' on input line 77.
+Package hyperref Info: Option `pageanchor' set `false' on input line 79.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 8
-6.
+9.
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 8
-6.
+9.
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-86.
+89.
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-86.
+89.
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 86.
+(Font)              <12> on input line 89.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 86.
+(Font)              <8> on input line 89.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 86.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 86.
+(Font)              <6> on input line 89.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 89.
 
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
@@ -766,7 +1080,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 86.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 89.
 
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
@@ -775,16 +1089,40 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-<figures/compromis_ap_latence.png, id=131, 476.982pt x 274.626pt>
+<figures/compromis_ap_latence.png, id=218, 476.982pt x 274.626pt>
 File: figures/compromis_ap_latence.png Graphic file (type png)
 <use figures/compromis_ap_latence.png>
-Package pdftex.def Info: figures/compromis_ap_latence.png  used on input line 9
-9.
-(pdftex.def)             Requested size: 338.01932pt x 194.62125pt.
+Package pdftex.def Info: figures/compromis_ap_latence.png  used on input line 1
+08.
+(pdftex.def)             Requested size: 300.46082pt x 172.99434pt.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 102.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
-05.
+(Font)              <10.95> on input line 111.
+
+[1
+
+{C:/Users/HP/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/HP/AppD
+ata/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./figures/compromis_ap
+_latence.png>] (rapport.toc [1] [2])
+\tf@toc=\write5
+\openout5 = `rapport.toc'.
+
+ (rapport.lof)
+\tf@lof=\write6
+\openout6 = `rapport.lof'.
+
+ (rapport.lot)
+\tf@lot=\write7
+\openout7 = `rapport.lot'.
+
+ [3{C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}
+{C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Use
+rs/HP/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}]
+Package hyperref Info: Option `pageanchor' set `true' on input line 172.
+ [1
+
+]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
+86.
 
 (C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -793,221 +1131,200 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [1
-
-{C:/Users/HP/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/HP/AppD
-ata/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./figures/compromis_ap
-_latence.png>] (rapport.toc [1])
-\tf@toc=\write4
-\openout4 = `rapport.toc'.
-
- (rapport.lof)
-\tf@lof=\write5
-\openout5 = `rapport.lof'.
-
- (rapport.lot [2{C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/l
-m-mathsy.enc}{C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-r
-m.enc}{C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.e
-nc}])
-\tf@lot=\write6
-\openout6 = `rapport.lot'.
-
- [3]
-Package hyperref Info: Option `pageanchor' set `true' on input line 155.
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 218.
- [1
-
-]
+ [2]
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10.95'.
 (microtype)             Ignoring protrusion settings for this character.
 
 
 LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
-(Font)              using `T1/lmr/bx/n' instead on input line 245.
+(Font)              using `T1/lmr/bx/n' instead on input line 317.
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 247.
+(Font)              <10> on input line 319.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 247.
+(Font)              <7> on input line 319.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 247.
-[2] [3]
-File: figures/compromis_ap_latence.png Graphic file (type png)
-<use figures/compromis_ap_latence.png>
-Package pdftex.def Info: figures/compromis_ap_latence.png  used on input line 4
-05.
-(pdftex.def)             Requested size: 384.96924pt x 221.65384pt.
-<figures/latences_comparaison.png, id=264, 476.982pt x 245.718pt>
+(Font)              <5> on input line 319.
+[3] [4]
+Underfull \hbox (badness 1024) in paragraph at lines 450--457
+\T1/lmtt/m/n/10.95 data/quasi_doublons_candidats.csv \T1/lmr/m/n/10.95 (+20) ne
+ contient donc que son en-tête. Les scripts sont
+ []
+
+[5] [6]
+<figures/latences_comparaison.png, id=394, 476.982pt x 245.718pt>
 File: figures/latences_comparaison.png Graphic file (type png)
 <use figures/latences_comparaison.png>
-Package pdftex.def Info: figures/latences_comparaison.png  used on input line 4
-13.
+Package pdftex.def Info: figures/latences_comparaison.png  used on input line 6
+32.
 (pdftex.def)             Requested size: 422.52057pt x 217.66475pt.
- [4] [5 <./figures/latences_comparaison.png>]
-<figures/deux_etapes.png, id=277, 476.982pt x 209.583pt>
+File: figures/compromis_ap_latence.png Graphic file (type png)
+<use figures/compromis_ap_latence.png>
+Package pdftex.def Info: figures/compromis_ap_latence.png  used on input line 6
+59.
+(pdftex.def)             Requested size: 384.96924pt x 221.65384pt.
+ [7] [8 <./figures/latences_comparaison.png>] [9] [10]
+<figures/deux_etapes.png, id=417, 476.982pt x 209.583pt>
 File: figures/deux_etapes.png Graphic file (type png)
 <use figures/deux_etapes.png>
-Package pdftex.def Info: figures/deux_etapes.png  used on input line 505.
+Package pdftex.def Info: figures/deux_etapes.png  used on input line 814.
 (pdftex.def)             Requested size: 431.91199pt x 189.7838pt.
- [6 <./figures/deux_etapes.png>] [7]
-<../data/inspection_echecs_yolo_640/000000039484.jpg, id=290, 642.4pt x 438.638
+ [11 <./figures/deux_etapes.png>]
+<../data/inspection_echecs_yolo_640/000000039484.jpg, id=426, 642.4pt x 438.638
 75pt>
 File: ../data/inspection_echecs_yolo_640/000000039484.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000039484.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000039484.jpg  u
-sed on input line 614.
-(pdftex.def)             Requested size: 225.34383pt x 153.8672pt.
-<../data/inspection_echecs_yolo_640/000000017959.jpg, id=291, 642.4pt x 428.601
+sed on input line 888.
+(pdftex.def)             Requested size: 187.78532pt x 128.21931pt.
+<../data/inspection_echecs_yolo_640/000000017959.jpg, id=427, 642.4pt x 428.601
 26pt>
 File: ../data/inspection_echecs_yolo_640/000000017959.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000017959.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000017959.jpg  u
-sed on input line 620.
-(pdftex.def)             Requested size: 225.34383pt x 150.34622pt.
-<../data/inspection_echecs_yolo_640/000000024021.jpg, id=292, 642.4pt x 391.462
+sed on input line 894.
+(pdftex.def)             Requested size: 187.78532pt x 125.28525pt.
+<../data/inspection_echecs_yolo_640/000000024021.jpg, id=428, 642.4pt x 391.462
 5pt>
 File: ../data/inspection_echecs_yolo_640/000000024021.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000024021.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000024021.jpg  u
-sed on input line 628.
-(pdftex.def)             Requested size: 225.34383pt x 137.31856pt.
-<../data/inspection_echecs_yolo_640/000000052412.jpg, id=293, 642.4pt x 427.597
+sed on input line 902.
+(pdftex.def)             Requested size: 187.78532pt x 114.42914pt.
+<../data/inspection_echecs_yolo_640/000000052412.jpg, id=429, 642.4pt x 427.597
 5pt>
 File: ../data/inspection_echecs_yolo_640/000000052412.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000052412.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000052412.jpg  u
-sed on input line 634.
-(pdftex.def)             Requested size: 225.34383pt x 149.99411pt.
- [8
-
-]
-(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
-File: lstlang1.sty 2025/11/14 1.11b listings language file
-)
-(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
-File: lstlang1.sty 2025/11/14 1.11b listings language file
-)
-[9 <../data/inspection_echecs_yolo_640/000000039484.jpg> <../data/inspection_ec
-hecs_yolo_640/000000017959.jpg> <../data/inspection_echecs_yolo_640/00000002402
-1.jpg> <../data/inspection_echecs_yolo_640/000000052412.jpg>] [10]
-<../data/inspection_cinq_dev/000000000139.jpg, id=322, 642.4pt x 427.5975pt>
+sed on input line 908.
+(pdftex.def)             Requested size: 187.78532pt x 124.99184pt.
+ [12] [13 <../data/inspection_echecs_yolo_640/000000039484.jpg> <../data/inspec
+tion_echecs_yolo_640/000000017959.jpg> <../data/inspection_echecs_yolo_640/0000
+00024021.jpg> <../data/inspection_echecs_yolo_640/000000052412.jpg>]
+<../data/inspection_cinq_dev/000000000139.jpg, id=445, 642.4pt x 427.5975pt>
 File: ../data/inspection_cinq_dev/000000000139.jpg Graphic file (type jpg)
 <use ../data/inspection_cinq_dev/000000000139.jpg>
 Package pdftex.def Info: ../data/inspection_cinq_dev/000000000139.jpg  used on 
-input line 799.
+input line 1023.
 (pdftex.def)             Requested size: 145.5347pt x 96.87079pt.
-<../data/inspection_cinq_dev/000000000724.jpg, id=323, 376.40625pt x 501.875pt>
+<../data/inspection_cinq_dev/000000000724.jpg, id=446, 376.40625pt x 501.875pt>
 
 File: ../data/inspection_cinq_dev/000000000724.jpg Graphic file (type jpg)
 <use ../data/inspection_cinq_dev/000000000724.jpg>
 Package pdftex.def Info: ../data/inspection_cinq_dev/000000000724.jpg  used on 
-input line 804.
+input line 1028.
 (pdftex.def)             Requested size: 145.5347pt x 194.05336pt.
-<../data/inspection_cinq_dev/000000000785.jpg, id=324, 642.4pt x 426.59375pt>
+<../data/inspection_cinq_dev/000000000785.jpg, id=447, 642.4pt x 426.59375pt>
 File: ../data/inspection_cinq_dev/000000000785.jpg Graphic file (type jpg)
 <use ../data/inspection_cinq_dev/000000000785.jpg>
 Package pdftex.def Info: ../data/inspection_cinq_dev/000000000785.jpg  used on 
-input line 809.
+input line 1033.
 (pdftex.def)             Requested size: 145.5347pt x 96.64339pt.
-<../data/inspection_cinq_dev/000000000872.jpg, id=325, 623.32875pt x 642.4pt>
+<../data/inspection_cinq_dev/000000000872.jpg, id=448, 623.32875pt x 642.4pt>
 File: ../data/inspection_cinq_dev/000000000872.jpg Graphic file (type jpg)
 <use ../data/inspection_cinq_dev/000000000872.jpg>
 Package pdftex.def Info: ../data/inspection_cinq_dev/000000000872.jpg  used on 
-input line 816.
+input line 1040.
 (pdftex.def)             Requested size: 211.26028pt x 217.72696pt.
-<../data/inspection_cinq_dev/000000000885.jpg, id=326, 642.4pt x 428.60126pt>
+<../data/inspection_cinq_dev/000000000885.jpg, id=449, 642.4pt x 428.60126pt>
 File: ../data/inspection_cinq_dev/000000000885.jpg Graphic file (type jpg)
 <use ../data/inspection_cinq_dev/000000000885.jpg>
 Package pdftex.def Info: ../data/inspection_cinq_dev/000000000885.jpg  used on 
-input line 821.
+input line 1045.
 (pdftex.def)             Requested size: 211.26028pt x 140.94835pt.
+ [14] [15 <../data/inspection_cinq_dev/000000000139.jpg> <../data/inspection_ci
+nq_dev/000000000724.jpg> <../data/inspection_cinq_dev/000000000785.jpg> <../dat
+a/inspection_cinq_dev/000000000872.jpg> <../data/inspection_cinq_dev/0000000008
+85.jpg>]
 File: ../data/inspection_echecs_yolo_640/000000039484.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000039484.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000039484.jpg  u
-sed on input line 839.
+sed on input line 1063.
 (pdftex.def)             Requested size: 211.26028pt x 144.24924pt.
 File: ../data/inspection_echecs_yolo_640/000000017959.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000017959.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000017959.jpg  u
-sed on input line 844.
+sed on input line 1068.
 (pdftex.def)             Requested size: 211.26028pt x 140.94835pt.
 File: ../data/inspection_echecs_yolo_640/000000024021.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000024021.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000024021.jpg  u
-sed on input line 851.
+sed on input line 1075.
 (pdftex.def)             Requested size: 211.26028pt x 128.73502pt.
-<../data/inspection_echecs_yolo_640/000000036494.jpg, id=328, 642.4pt x 435.627
+<../data/inspection_echecs_yolo_640/000000036494.jpg, id=461, 642.4pt x 435.627
 5pt>
 File: ../data/inspection_echecs_yolo_640/000000036494.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000036494.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000036494.jpg  u
-sed on input line 856.
+sed on input line 1080.
 (pdftex.def)             Requested size: 211.26028pt x 143.25897pt.
-<../data/inspection_echecs_yolo_640/000000037689.jpg, id=329, 642.4pt x 427.597
+<../data/inspection_echecs_yolo_640/000000037689.jpg, id=462, 642.4pt x 427.597
 5pt>
 File: ../data/inspection_echecs_yolo_640/000000037689.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000037689.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000037689.jpg  u
-sed on input line 866.
+sed on input line 1090.
 (pdftex.def)             Requested size: 211.26028pt x 140.61826pt.
-<../data/inspection_echecs_yolo_640/000000039405.jpg, id=330, 642.4pt x 481.8pt
+<../data/inspection_echecs_yolo_640/000000039405.jpg, id=463, 642.4pt x 481.8pt
 >
 File: ../data/inspection_echecs_yolo_640/000000039405.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000039405.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000039405.jpg  u
-sed on input line 871.
+sed on input line 1095.
 (pdftex.def)             Requested size: 211.26028pt x 158.44312pt.
 File: ../data/inspection_echecs_yolo_640/000000052412.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000052412.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000052412.jpg  u
-sed on input line 878.
+sed on input line 1102.
 (pdftex.def)             Requested size: 211.26028pt x 140.61826pt.
-<../data/inspection_echecs_yolo_640/000000031118.jpg, id=331, 642.4pt x 428.601
+<../data/inspection_echecs_yolo_640/000000031118.jpg, id=464, 642.4pt x 428.601
 26pt>
 File: ../data/inspection_echecs_yolo_640/000000031118.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000031118.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000031118.jpg  u
-sed on input line 883.
+sed on input line 1107.
 (pdftex.def)             Requested size: 211.26028pt x 140.94835pt.
-<../data/inspection_echecs_yolo_640/000000033854.jpg, id=332, 642.4pt x 428.601
+<../data/inspection_echecs_yolo_640/000000033854.jpg, id=465, 642.4pt x 428.601
 26pt>
 File: ../data/inspection_echecs_yolo_640/000000033854.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000033854.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000033854.jpg  u
-sed on input line 893.
+sed on input line 1117.
 (pdftex.def)             Requested size: 211.26028pt x 140.94835pt.
-<../data/inspection_echecs_yolo_640/000000019109.jpg, id=333, 642.4pt x 429.605
+<../data/inspection_echecs_yolo_640/000000019109.jpg, id=466, 642.4pt x 429.605
 pt>
 File: ../data/inspection_echecs_yolo_640/000000019109.jpg Graphic file (type jp
 g)
 <use ../data/inspection_echecs_yolo_640/000000019109.jpg>
 Package pdftex.def Info: ../data/inspection_echecs_yolo_640/000000019109.jpg  u
-sed on input line 898.
+sed on input line 1122.
 (pdftex.def)             Requested size: 211.26028pt x 141.27844pt.
- [11]
-[12 <../data/inspection_cinq_dev/000000000139.jpg> <../data/inspection_cinq_dev
-/000000000724.jpg> <../data/inspection_cinq_dev/000000000785.jpg> <../data/insp
-ection_cinq_dev/000000000872.jpg> <../data/inspection_cinq_dev/000000000885.jpg
->] [13 <../data/inspection_echecs_yolo_640/000000036494.jpg>] [14 <../data/insp
-ection_echecs_yolo_640/000000037689.jpg> <../data/inspection_echecs_yolo_640/00
-0000039405.jpg> <../data/inspection_echecs_yolo_640/000000031118.jpg> <../data/
-inspection_echecs_yolo_640/000000033854.jpg> <../data/inspection_echecs_yolo_64
-0/000000019109.jpg>] [15] (rapport.aux)
+
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+(C:\Users\HP\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+[16 <../data/inspection_echecs_yolo_640/000000036494.jpg>] [17 <../data/inspect
+ion_echecs_yolo_640/000000037689.jpg> <../data/inspection_echecs_yolo_640/00000
+0039405.jpg> <../data/inspection_echecs_yolo_640/000000031118.jpg> <../data/ins
+pection_echecs_yolo_640/000000033854.jpg> <../data/inspection_echecs_yolo_640/0
+00000019109.jpg>] [18] (rapport.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1017,16 +1334,16 @@ L3 programming layer <2025-12-24>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `rapport.out' has not changed.
-(rerunfilecheck)             Checksum: 49635F7125A26A432D7AE42281F71FE3;6600.
+(rerunfilecheck)             Checksum: 4D21DBCC375A8D347D36F1C9B800B59A;10206.
  ) 
 Here is how much of TeX's memory you used:
- 20123 strings out of 467871
- 327467 string characters out of 5419827
- 1022180 words of memory out of 5000000
- 48397 multiletter control sequences out of 15000+600000
- 731201 words of font info for 215 fonts, out of 8000000 for 9000
+ 30580 strings out of 467871
+ 560111 string characters out of 5419827
+ 1226821 words of memory out of 5000000
+ 58613 multiletter control sequences out of 15000+600000
+ 735110 words of font info for 214 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,13n,79p,1006b,2054s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,13n,94p,1006b,2148s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><
 C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/
 Users/HP/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/User
@@ -1040,13 +1357,12 @@ grams/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/HP/AppData/Local/Programs
 /MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/HP/AppData/Local/Programs/Mi
 KTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/HP/AppData/Local/Programs/MiKTe
 X/fonts/type1/public/lm/lmsy8.pfb><C:/Users/HP/AppData/Local/Programs/MiKTeX/fo
-nts/type1/public/lm/lmtk10.pfb><C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts
-/type1/public/lm/lmtt10.pfb><C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/ty
-pe1/public/lm/lmtt8.pfb><C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/type1/
-public/lm/lmtti10.pfb>
-Output written on rapport.pdf (19 pages, 2268309 bytes).
+nts/type1/public/lm/lmtt10.pfb><C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/lm/lmtt8.pfb><C:/Users/HP/AppData/Local/Programs/MiKTeX/fonts/typ
+e1/public/lm/lmtti10.pfb>
+Output written on rapport.pdf (22 pages, 2273734 bytes).
 PDF statistics:
- 481 PDF objects out of 1000 (max. 8388607)
- 99 named destinations out of 1000 (max. 500000)
- 58203 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 614 PDF objects out of 1000 (max. 8388607)
+ 130 named destinations out of 1000 (max. 500000)
+ 59919 words of extra memory for PDF output out of 61914 (max. 10000000)
 
