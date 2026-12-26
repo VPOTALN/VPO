@@ -1,0 +1,9 @@
+\babel@toc {french}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Contrôle des cinq premières images de développement.}}{2}{table.caption.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Systèmes comparés. Aucun réentraînement n'est effectué.}}{2}{table.caption.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Matériel et versions logicielles effectivement utilisés.}}{3}{table.caption.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces Effectifs des classes dans les 200 images de test local.}}{4}{table.caption.4}%
+\contentsline {table}{\numberline {5}{\ignorespaces Résultats mesurés sur les 200 images de test pour l'AP50 et sur les 100 images de développement pour les temps et la mémoire.}}{4}{table.caption.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces Résultats de la politique à deux étapes sur le développement et le test. Les tirets indiquent les valeurs non mesurées pour le développement.}}{6}{table.caption.8}%
+\contentsline {table}{\numberline {7}{\ignorespaces Images comportant au moins une erreur au seuil de score 0,5 et IoU 0,5 (sur 200 images de test).}}{7}{table.caption.10}%
+\contentsline {table}{\numberline {8}{\ignorespaces Dix cas d'échec ou limites de YOLO11n-640 sur le test, inspectés visuellement sur les superpositions.}}{8}{table.caption.11}%

@@ -1,0 +1,939 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Encodage, langue et mise en page ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.25cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array,multirow,makecell}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\hypersetup{
+  pdftitle={Projet V47 - Choix du detecteur sous contrainte de temps},
+  pdfauthor={Groupe 2 - EMSI Tanger},
+  pdfsubject={Vision par ordinateur - detection d'objets},
+  pdfkeywords={COCO, YOLO11n, Faster R-CNN, AP50, latence, CPU}
+}
+
+\graphicspath{
+  {../data/inspection_cinq_dev/}
+  {../data/inspection_echecs_yolo_640/}
+  {figures/}
+}
+
+\definecolor{bleu}{RGB}{20,70,130}
+\definecolor{bleuclair}{RGB}{235,242,250}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{vert}{RGB}{30,130,70}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{4em}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.15em,topsep=0.2em}
+
+\titleformat{\section}{\Large\bfseries\color{bleu}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{bleu}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Projet V47 --- Choix du détecteur sous contrainte de temps}
+\fancyhead[R]{\small EMSI Tanger --- Vision par ordinateur}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gris},
+  backgroundcolor=\color{bleuclair},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% ============================================================
+% PAGE DE GARDE
+% ============================================================
+\begin{titlepage}
+\centering
+{\large\bfseries EMSI Tanger --- Filière Ingénierie Informatique et Réseaux\par}
+\vspace{0.25cm}
+{\large Vision par ordinateur --- 5\textsuperscript{e} année IIR\par}
+\vspace{0.8cm}
+{\color{bleu}\rule{\linewidth}{1.2pt}\par}
+\vspace{2.2cm}
+
+{\Huge\bfseries Projet V47\par}
+\vspace{0.45cm}
+{\LARGE\bfseries Choix du détecteur sous contrainte de temps\par}
+\vspace{0.7cm}
+{\large Comparaison de YOLO11n et Faster R-CNN à deux résolutions\\[0.15cm]
+et politique de détection en deux étapes\par}
+
+\vspace{1.4cm}
+\includegraphics[width=0.72\linewidth]{figures/compromis_ap_latence.png}
+
+\vfill
+\begin{tabular}{rl}
+\textbf{Groupe} & 2 \\[0.15cm]
+\textbf{Binôme} & membre 1 et membre 2 \\[0.15cm]
+\textbf{Corpus} & COCO 2017, images \code{val2017} \\[0.15cm]
+\textbf{Matériel d'évaluation} & CPU AMD Ryzen 7 PRO 5850U (16 threads, sans GPU) \\[0.15cm]
+\textbf{Date} & \today \\
+\end{tabular}
+
+\vspace{0.6cm}
+{\color{bleu}\rule{\linewidth}{1.2pt}\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ============================================================
+% RESUME
+% ============================================================
+\section*{Résumé}
+\addcontentsline{toc}{section}{Résumé}
+
+\fbox{\parbox{0.955\linewidth}{%
+Ce rapport présente l'étude V47 : choisir une configuration de détection d'objets
+respectant une contrainte de temps sur le matériel disponible. Quatre
+configurations préentraînées sont comparées sur 200 images de test issues de
+COCO 2017 : YOLO11n à 320 et 640~px, et Faster R-CNN ResNet-50 FPN à 320 et
+640~px, pour les classes \emph{person}, \emph{car} et \emph{dog}. Les mesures
+sont réalisées sur CPU après échauffement, avec le post-traitement inclus.
+
+\textbf{Résultats principaux.} Faster R-CNN-640 obtient le meilleur AP50 macro
+(0,795), mais YOLO11n-640 est très proche (0,789) avec une latence médiane
+environ 15 fois plus faible (123,1~ms contre 1\,887,4~ms). YOLO11n-320 est le
+plus rapide (51,4~ms de médiane) mais son AP50 macro chute à 0,653. La
+configuration recommandée est donc \textbf{YOLO11n-640}, sous réserve qu'une
+latence médiane de l'ordre de 123~ms soit acceptable ; YOLO11n-320 reste le
+choix si la contrainte de temps est plus stricte.
+
+\textbf{Extension binôme.} Une politique à deux étapes route les images les
+moins confiantes de YOLO11n-320 vers Faster R-CNN-640. Le seuil est fixé sur
+les 100 images de développement pour un budget de routage de 25~\%. Sur le test,
+47 images sur 200 sont reprises et l'AP50 macro passe de 0,653 à 0,656
+seulement, pour une latence moyenne de 668,1~ms et un P90 de 2\,604,5~ms. Le
+gain est faible et la politique ne domine pas YOLO11n-640.
+
+\textbf{Limites.} Les mesures sont effectuées sur un seul CPU, sans GPU, et le
+test ne contient que 7 instances de \emph{dog} : l'AP de cette classe est très
+instable. Dix cas d'erreur ou limites sont analysés visuellement.
+}}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================
+\section{Introduction et objectifs}
+% ============================================================
+
+Le projet V47 demande de choisir une configuration de détection d'objets
+respectant une contrainte de temps maximal, en comparant deux détecteurs
+préentraînés à deux résolutions d'entrée. La décision ne peut reposer sur la
+seule précision : elle doit expliciter le compromis entre qualité de détection,
+temps de traitement et mémoire utilisée.
+
+Les objectifs expérimentaux sont les suivants :
+\begin{itemize}
+  \item comparer deux détecteurs préentraînés reconnaissant les classes
+  \emph{person}, \emph{car} et \emph{dog}, à deux résolutions d'entrée ;
+  \item mesurer le temps d'inférence après échauffement, sur les mêmes images,
+  post-traitement inclus, ainsi que la mémoire utilisée ;
+  \item évaluer la qualité par l'AP à IoU~$0{,}5$ (AP50), par classe et en
+  macro-moyenne ;
+  \item analyser au moins dix erreurs ou cas limites ;
+  \item ajouter la politique à deux étapes exigée pour un binôme.
+\end{itemize}
+
+Le protocole complet, les scripts, les résultats et les figures sont
+reproductibles dans le dépôt du projet. Les mesures présentées ont été
+réellement exécutées dans un conteneur Docker sur CPU.
+
+% ============================================================
+\section{Corpus et protocole de séparation}
+% ============================================================
+
+\subsection{Source et périmètre}
+
+Le corpus est COCO 2017 \cite{lin2014coco}. Seule l'archive officielle
+\code{annotations_trainval2017.zip} et les images nécessaires de \code{val2017}
+sont téléchargées via les URL \code{coco_url} de l'API officielle
+\cite{cocoapi}, sans télécharger \code{train2017}. Les annotations et les
+images ont des conditions de licence distinctes, rappelées dans
+\code{rapport.md}.
+
+Les classes étudiées sont \emph{person} (identifiant COCO~1), \emph{car}
+(identifiant~3) et \emph{dog} (identifiant~18). Les images admissibles sont
+celles de \code{val2017} contenant au moins un objet de l'une de ces trois
+classes.
+
+\subsection{Sélection déterministe des 300 images}
+
+Conformément à la fiche du corpus, les identifiants des images admissibles
+sont triés puis les 300 premiers sont retenus :
+\begin{itemize}
+  \item 100 images pour le développement (évaluation des temps et réglage du
+  seuil de la politique à deux étapes) ;
+  \item 200 images pour le test local (évaluation de l'AP50 et de la politique).
+\end{itemize}
+La sélection ne comporte aucune part aléatoire. Le fichier
+\code{data/split_recap.csv} conserve, pour chaque image, son identifiant COCO,
+son nom de fichier, sa partition et la règle de sélection. Toutes les
+annotations des classes étudiées dans ces images sont conservées. Aucun
+détecteur n'est entraîné sur ces données.
+
+\subsection{Quasi-doublons et régions \code{iscrowd}}
+
+Un contrôle de quasi-doublons par \emph{dHash} perceptuel (empreinte 64~bits)
+a été appliqué aux 300 images. Aucune paire ne présente une distance de
+Hamming inférieure ou égale à 4 ; le fichier
+\code{data/quasi_doublons_candidats.csv} ne contient donc que son en-tête.
+
+Les régions marquées \code{iscrowd} sont traitées conformément à la consigne :
+elles ne sont pas comptées comme des instances individuelles. L'évaluation
+officielle \code{COCOeval} en mode \emph{bbox} les exclut des références
+individuelles et applique sa règle officielle d'ignorance des détections
+associées. L'analyse d'erreurs du projet applique en plus un filtre explicite
+d'intersection sur la détection (IoA $\geq 0{,}5$) et publie le nombre de
+prédictions ignorées par image.
+
+\subsection{Contrôle des cinq images de développement}
+
+La fiche demande de charger cinq images de développement avec leurs boîtes et
+de vérifier les catégories et l'association image--annotations. Ce contrôle a
+été automatisé par \code{membre1/verifier_cinq_dev.py}, qui lit directement le
+JSON COCO, trace les boîtes de référence et vérifie que chaque annotation est
+associée à la bonne image, possède une catégorie autorisée et une boîte
+positive contenue dans l'image.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Contrôle des cinq premières images de développement.}
+\label{tab:cinq-dev}
+\begin{tabular}{cccrrrrc}
+\toprule
+ID & Fichier & Dimensions & Total & person & car & dog & Contrôle \\
+\midrule
+139 & 000000000139.jpg & 640$\times$426 & 2 & 2 & 0 & 0 & OK \\
+724 & 000000000724.jpg & 375$\times$500 & 1 & 0 & 1 & 0 & OK \\
+785 & 000000000785.jpg & 640$\times$425 & 1 & 1 & 0 & 0 & OK \\
+872 & 000000000872.jpg & 621$\times$640 & 2 & 2 & 0 & 0 & OK \\
+885 & 000000000885.jpg & 640$\times$427 & 8 & 8 & 0 & 0 & OK \\
+\midrule
+\multicolumn{3}{r}{\textbf{Total}} & \textbf{14} & \textbf{13} & \textbf{1} & \textbf{0} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Les cinq images totalisent 14 annotations : 13 \emph{person} et 1 \emph{car},
+aucune \emph{dog}. Aucune anomalie d'association, de catégorie ou de boîte
+n'est détectée. Les superpositions annotées sont données en annexe~\ref{ann:cinq}.
+
+% ============================================================
+\section{Systèmes comparés et métrologie}
+% ============================================================
+
+\subsection{Détecteurs et résolutions}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Systèmes comparés. Aucun réentraînement n'est effectué.}
+\label{tab:systemes}
+\begin{tabularx}{\linewidth}{lYYc}
+\toprule
+Système & Poids préentraînés & Résolutions & Classes \\
+\midrule
+YOLO11n \cite{yolo11} & \code{yolo11n.pt} (Ultralytics, COCO) & 320 et 640~px & person, car, dog \\
+Faster R-CNN ResNet-50 FPN \cite{ren2015faster} & poids \code{DEFAULT} de torchvision (COCO) & 320 et 640~px & person, car, dog \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Quatre configurations sont ainsi évaluées : YOLO11n-320, YOLO11n-640,
+Faster R-CNN-320 et Faster R-CNN-640. Pour Faster R-CNN, la résolution est
+imposée par \code{min_size = max_size = 320} ou 640. Pour YOLO, elle est
+imposée par \code{imgsz = 320} ou 640. Seuls les paramètres d'entrée et de
+récupération des détections (seuil de confiance) sont configurés ; les poids
+et l'architecture des réseaux ne sont pas modifiés. Les sorties sont filtrées
+aux trois classes étudiées. Les poids préentraînés sont téléchargés depuis les
+distributions officielles Ultralytics et torchvision.
+
+\subsection{Protocole de mesure du temps}
+
+Les mêmes images de développement (100 images) sont utilisées pour les quatre
+configurations. Pour chaque configuration :
+\begin{enumerate}
+  \item un échauffement est effectué sur les cinq premières images de
+  développement, non compté dans les mesures ;
+  \item chaque image est ensuite traitée une fois, avec mesure autour de
+  l'appel complet du modèle, incluant l'inférence et le post-traitement fourni
+  par l'implémentation (redimensionnement, seuillage, NMS) ;
+  \item le temps est mesuré avec \code{time.perf_counter()} ; sur CUDA, une
+  synchronisation serait ajoutée, mais l'évaluation présentée s'exécute sur CPU ;
+  \item la mémoire est suivie par le maximum de RSS du processus observé après
+  chaque image ; la mémoire CUDA allouée est nulle faute de GPU.
+\end{enumerate}
+
+Le script \code{membre1/sauver_detections.py} produit séparément les
+prédictions de test utilisées pour l'AP50, après trois passages d'échauffement
+sur la première image de test, avec un seuil de confiance très bas (0,001) pour
+conserver assez de détections à l'évaluation. Le calcul AP50 utilise ensuite
+l'API officielle \code{pycocotools} \cite{cocoapi} à IoU~$0{,}5$.
+
+\subsection{Métriques et matériel}
+
+L'AP50 par classe est obtenue par \code{COCOeval} restreint à la classe et aux
+200 images de test. L'AP50 macro est la moyenne non pondérée des trois AP de
+classe :
+\[
+\mathrm{AP50}_{\mathrm{macro}} = \frac{\mathrm{AP50}_{\mathrm{person}} +
+\mathrm{AP50}_{\mathrm{car}} + \mathrm{AP50}_{\mathrm{dog}}}{3}.
+\]
+Les temps rapportés sont la moyenne, la médiane et le 90\textsuperscript{e}
+percentile (P90) sur les 100 images de développement. Le P90 est calculé par
+rang supérieur : pour $n=100$, c'est la 90\textsuperscript{e} valeur de la
+liste triée.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Matériel et versions logicielles effectivement utilisés.}
+\label{tab:materiel}
+\begin{tabularx}{0.9\linewidth}{lY}
+\toprule
+Élément & Valeur mesurée \\
+\midrule
+Plateforme & Linux WSL2, conteneur Docker \code{python:3.11-slim} \\
+Processeur & AMD Ryzen 7 PRO 5850U with Radeon Graphics, 16 processeurs logiques \\
+Mémoire hôte exposée & environ 7\,963~Mo \\
+GPU / CUDA & absent ; inférence CPU uniquement \\
+PyTorch & 2.5.1+cpu \\
+torchvision & 0.20.1+cpu \\
+Ultralytics & 8.3.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+\section{Résultats expérimentaux}
+% ============================================================
+
+\subsection{Effectifs du test local}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Effectifs des classes dans les 200 images de test local.}
+\label{tab:support}
+\begin{tabular}{lrr}
+\toprule
+Classe & Images concernées & Instances annotées \\
+\midrule
+person & 185 & 620 \\
+car & 34 & 127 \\
+dog & 7 & 7 \\
+\midrule
+Total des instances des trois classes & -- & 754 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le support de \emph{dog} est particulièrement faible : 7 images et 7 instances.
+L'AP de cette classe est donc très sensible à quelques décisions et ne doit pas
+être interprétée comme une estimation stable. La macro-moyenne donne pourtant
+le même poids aux trois classes, conformément à la consigne.
+
+\subsection{Qualité, temps et mémoire}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Résultats mesurés sur les 200 images de test pour l'AP50 et sur les 100 images de développement pour les temps et la mémoire.}
+\label{tab:resultats}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+Configuration & AP50 person & AP50 car & AP50 dog & AP50 macro &
+Moy. (ms) & Méd. (ms) & P90 (ms) & RAM pic (Mo) \\
+\midrule
+YOLO11n-320 & 0,592 & 0,401 & 0,964 & 0,653 & 56,3 & 51,4 & 71,4 & 662 \\
+YOLO11n-640 & 0,760 & 0,606 & 1,000 & 0,789 & 137,4 & 123,1 & 189,2 & 739 \\
+Faster R-CNN-320 & 0,552 & 0,395 & 0,808 & 0,585 & 883,6 & 827,0 & 1\,093,5 & 828 \\
+Faster R-CNN-640 & 0,773 & 0,644 & 0,967 & 0,795 & 1\,922,9 & 1\,887,4 & 2\,382,2 & 1\,076 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/compromis_ap_latence.png}
+\caption{Compromis entre qualité (AP50 macro) et latence médiane par image.
+L'axe des temps est logarithmique ; chaque point correspond à une configuration.}
+\label{fig:compromis}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/latences_comparaison.png}
+\caption{Temps par image mesurés sur les 100 images de développement :
+moyenne, médiane et P90. L'axe vertical est logarithmique.}
+\label{fig:latences}
+\end{figure}
+
+\subsection{Lecture du compromis et configuration retenue}
+
+\textbf{YOLO11n-320} est la configuration la plus rapide : 51,4~ms de médiane
+et 71,4~ms de P90, pour une mémoire de 662~Mo. Son AP50 macro est cependant le
+plus faible des configurations YOLO (0,653), avec un AP de 0,401 sur
+\emph{car} et 0,592 sur \emph{person}.
+
+\textbf{Passer YOLO11n de 320 à 640~px} améliore l'AP50 macro de
+$0{,}789 - 0{,}653 = 0{,}136$ point, au prix d'une latence médiane qui passe de
+51,4 à 123,1~ms (facteur d'environ 2,4) et d'une mémoire de 739~Mo. Toutes les
+classes progressent, en particulier \emph{car} (0,606 contre 0,401).
+
+\textbf{Faster R-CNN-320} est dominé par YOLO11n-320 : il est moins précis
+(AP50 macro 0,585 contre 0,653) et beaucoup plus lent (827,0~ms de médiane).
+
+\textbf{Faster R-CNN-640} obtient le meilleur AP50 macro (0,795), mais son
+avantage sur YOLO11n-640 est très faible : $0{,}795 - 0{,}789 = 0{,}006$ point.
+En contrepartie, sa médiane est de 1\,887,4~ms, soit environ 15 fois celle de
+YOLO11n-640, et sa mémoire de pointe atteint 1\,076~Mo. Son P90 (2\,382,2~ms)
+montre aussi une queue de latence importante.
+
+\begin{quote}
+\color{bleu}
+\textbf{Recommandation conditionnelle.} Si une latence médiane de l'ordre de
+123~ms est acceptable, la configuration retenue est \textbf{YOLO11n-640} : elle
+offre 99~\% de l'AP50 macro de Faster R-CNN-640 pour environ 1/15 de sa latence
+médiane et 337~Mo de moins en pointe mémoire. Si la contrainte impose plutôt
+une médiane proche de 50~ms, \textbf{YOLO11n-320} est le choix le plus rapide,
+avec une perte de 0,136 point d'AP50 macro par rapport à YOLO11n-640.
+\end{quote}
+
+Cette recommandation reste conditionnelle car la fiche ne fixe pas de seuil
+numérique de temps maximal. Elle ne prétend pas à une supériorité universelle :
+elle dépend du matériel utilisé et de la tolérance au délai.
+
+% ============================================================
+\section{Extension membre 2 : politique en deux étapes}
+% ============================================================
+
+\subsection{Principe et algorithme}
+
+L'extension obligatoire du binôme ajoute une politique à deux étapes : une
+analyse rapide, puis un traitement plus coûteux pour certains cas seulement.
+La politique implémentée dans \code{membre2/politique_2_etapes.py} est la
+suivante :
+\begin{enumerate}
+  \item \textbf{Étape rapide.} YOLO11n-320 traite chaque image avec un seuil de
+  confiance bas (0,001) afin de récupérer les scores des trois classes.
+  L'incertitude d'une image est définie par
+  $u = 1 - \max(\text{scores})$ ; si aucune détection n'est produite, la
+  confiance maximale vaut 0 et $u=1$.
+  \item \textbf{Décision de routage.} Sur les 100 images de développement, les
+  25 images les moins confiantes (budget de 25~\%) sont routées vers l'étape
+  lente. Le seuil de confiance maximale correspondant est alors figé.
+  \item \textbf{Étape lente.} Sur le test, toute image dont la confiance
+  maximale est inférieure ou égale à ce seuil est reprise par Faster R-CNN-640.
+  Les sorties de l'étape lente remplacent celles de YOLO11n-320 pour ces
+  images ; les scores des deux modèles ne sont pas fusionnés.
+\end{enumerate}
+
+Le seuil est déterminé uniquement sur le développement. Les annotations du
+test ne servent pas à choisir le seuil ni les images routées. La politique
+comporte cinq échauffements YOLO et trois échauffements Faster R-CNN sur une
+image de développement, hors mesure.
+
+\subsection{Résultats de la politique}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Résultats de la politique à deux étapes sur le développement et le test. Les tirets indiquent les valeurs non mesurées pour le développement.}
+\label{tab:deux-etapes}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Partition & Images routées & AP50 rapide & AP50 2 étapes & $\Delta$ AP50 &
+Moy. (ms) & Méd. (ms) & P90 (ms) \\
+\midrule
+Développement (100) & 25 (25,0~\%) & 0,527 & 0,623 & +0,096 & 613,5 & -- & -- \\
+Test (200) & 47 (23,5~\%) & 0,653 & 0,656 & +0,003 & 668,1 & 92,4 & 2\,604,5 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/deux_etapes.png}
+\caption{AP50 macro de YOLO11n-320 seul et de la politique à deux étapes, sur
+le développement et sur le test. Le nombre d'images routées est indiqué dans
+chaque panneau.}
+\label{fig:deux-etapes}
+\end{figure}
+
+Le seuil appris sur le développement correspond à une confiance maximale
+d'environ 0,5384. Le taux de routage observé au test est de 23,5~\%, proche du
+budget de 25~\%. En développement, la politique améliore l'AP50 macro de 0,527
+à 0,623, soit un gain de 0,096 point. Sur le test, le gain est beaucoup plus
+faible : 0,653 à 0,656, soit +0,003 point seulement.
+
+La politique ne domine donc pas YOLO11n-640, qui obtient 0,789 d'AP50 macro
+avec une latence médiane de 123,1~ms. Elle ne domine pas non plus nettement
+YOLO11n-320 : le gain de qualité au test est marginal, alors que la moyenne
+des temps augmente fortement (668,1~ms) et que le P90 atteint 2\,604,5~ms, à
+cause des 47 images reprises par Faster R-CNN-640. Le coût mémoire monte aussi
+à 951,9~Mo de RSS de pointe. Cette expérience illustre néanmoins une politique
+de routage sous budget, sans fuite d'information du test vers le seuil.
+
+\subsection{Limites de la politique}
+
+\begin{itemize}
+  \item L'incertitude fondée sur la seule confiance maximale est une heuristique
+  non calibrée : elle ne mesure pas directement le risque d'erreur.
+  \item Les deux étapes ne sont pas fusionnées ; l'étape lente remplace
+  intégralement l'étape rapide sur les images routées.
+  \item Le seuil est fixé pour un budget de 25~\%, sans recherche systématique
+  d'un meilleur compromis sur le développement.
+  \item Le gain de validation (0,096) ne se reproduit pas sur le test (0,003),
+  ce qui invite à considérer la sensibilité du seuil et la différence de
+  distribution entre les deux partitions.
+\end{itemize}
+
+% ============================================================
+\section{Analyse des erreurs et cas limites}
+% ============================================================
+
+\subsection{Méthode et bilan automatique}
+
+Pour chaque configuration, les prédictions de test sont comparées aux
+annotations des trois classes avec un seuil de confiance qualitatif de 0,5 et
+un appariement glouton par IoU~$\geq 0{,}5$ à classe identique. Les régions
+\code{iscrowd} sont exclues des références et les prédictions couvertes à au
+moins 50~\% par une région \code{iscrowd} de même classe sont ignorées et
+comptées. Un manqué (\emph{false negative}) est un objet de référence non
+apparié ; une fausse détection (\emph{false positive}) est une prédiction non
+appariée. Ce seuil qualitatif de 0,5 sert à sélectionner des cas, il ne
+remplace pas la métrique AP50 officielle.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Images comportant au moins une erreur au seuil de score 0,5 et IoU 0,5 (sur 200 images de test).}
+\label{tab:bilan-erreurs}
+\begin{tabular}{lccc}
+\toprule
+Configuration & Images avec erreur & Réussites fragiles & Total \\
+\midrule
+YOLO11n-320 & 117 & 11 & 200 \\
+YOLO11n-640 & 105 & 12 & 200 \\
+Faster R-CNN-320 & 115 & 9 & 200 \\
+Faster R-CNN-640 & 110 & 6 & 200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Une réussite fragile est une image sans manqué ni fausse détection au seuil
+0,5, mais dont l'appariement le plus faible a un IoU inférieur ou égal à 0,65
+ou une confiance inférieure ou égale à 0,65. Les dix cas ci-dessous sont issus
+de YOLO11n-640, la configuration recommandée.
+
+\clearpage
+\subsection{Dix cas analysés visuellement}
+
+Le tableau~\ref{tab:10-cas} résume les dix cas retenus pour YOLO11n-640, avec
+le contexte visible, le bilan au seuil 0,5 et une interprétation prudente. La
+figure~\ref{fig:erreurs-exemples} en montre quatre exemples et
+l'annexe~\ref{ann:erreurs} fournit la galerie complète des dix superpositions.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Dix cas d'échec ou limites de YOLO11n-640 sur le test, inspectés visuellement sur les superpositions.}
+\label{tab:10-cas}
+\begin{tabularx}{\linewidth}{rYYY}
+\toprule
+ID & Contexte constaté & Bilan à score $\geq 0{,}5$ & Interprétation prudente \\
+\midrule
+39484 & Rue urbaine, voitures et piétons rapprochés & 17 manqués / 24 & Occlusions et objets serrés ; plusieurs piétons petits dans la scène. \\
+17959 & Festival avec cerfs-volants et personnes lointaines & 13 manqués / 13 & Échelle très faible des personnes ; une détection est absorbée par une région \code{iscrowd}. \\
+24021 & Photo de classe ancienne en noir et blanc & 13 manqués / 13 & Visages et personnes serrés, faible taille apparente, texture inhabituelle. \\
+36494 & Grande salle de restauration occupée & 13 manqués / 13 & Personnes assises, partiellement occultées par tables et mobilier ; 3 prédictions dans une région \code{iscrowd}. \\
+37689 & Piste de ski avec skieurs lointains & 13 manqués / 13 & Très petites silhouettes sur fond neigeux ; 3 prédictions ignorées comme \code{iscrowd}. \\
+39405 & Match de tennis et gradins & 13 manqués / 13 & Gradins denses ; une prédiction chevauche une annotation \code{iscrowd} et est ignorée. \\
+52412 & Vue aérienne d'un grand parking & 13 manqués / 13 & Voitures très petites à cette résolution de scène. \\
+31118 & Rue de nuit, éclairage décoratif & 12 manqués / 15 & Contraste nocturne et occlusions ; 3 objets correctement appariés. \\
+33854 & Rue avec voitures anciennes et passants & 12 manqués / 17 & Plusieurs objets proches ou partiellement coupés ; 5 appariements. \\
+19109 & Rue encombrée, véhicules et personnes & 11 manqués / 13 ; 1 FP & Fort chevauchement et classes proches ; 2 appariements et une fausse alerte. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000039484.jpg}
+\caption{ID 39484 : rue urbaine dense.}
+\label{fig:err39484}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000017959.jpg}
+\caption{ID 17959 : personnes lointaines.}
+\label{fig:err17959}
+\end{subfigure}
+
+\vspace{0.4cm}
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000024021.jpg}
+\caption{ID 24021 : photo de classe ancienne.}
+\label{fig:err24021}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000052412.jpg}
+\caption{ID 52412 : parking vu du ciel.}
+\label{fig:err52412}
+\end{subfigure}
+\caption{Exemples de superpositions pour quatre des dix cas d'échec de
+YOLO11n-640. Boîtes vertes : annotations de référence ; boîtes rouges :
+prédictions de score $\geq 0{,}5$. La galerie complète est en annexe~\ref{ann:erreurs}.}
+\label{fig:erreurs-exemples}
+\end{figure}
+
+\subsection{Enseignements}
+
+Les erreurs observées se concentrent sur des scènes où les objets sont petits,
+serrés, partiellement occultés ou nombreux : foules, gradins, scènes
+nocturnes, objets lointains, parkings aériens. Plusieurs prédictions
+concernent des régions \code{iscrowd} et sont correctement ignorées par
+l'analyse, ce qui montre l'importance de documenter ce traitement. Ces
+observations décrivent ce qui est visible sur les images et les boîtes ; elles
+ne permettent pas d'attribuer causalement chaque échec à un facteur unique
+sans expérience contrôlée supplémentaire.
+
+% ============================================================
+\section{Reproductibilité, limites et considérations pratiques}
+% ============================================================
+
+\subsection{Pipeline reproductible}
+
+Le dépôt contient un \code{Dockerfile} et un fichier \code{compose.yaml} qui
+montent le dossier du projet dans le conteneur : les scripts, les données COCO
+et les résultats restent sur l'hôte. Les versions sont épinglées : PyTorch
+2.5.1+cpu, torchvision 0.20.1+cpu et Ultralytics 8.3.0. Les commandes
+principales sont :
+
+\begin{lstlisting}[language=bash]
+docker compose build
+docker compose run --rm vpo sh scripts/run_all.sh
+\end{lstlisting}
+
+Le script \code{scripts/run_all.sh} enchaîne la préparation, le contrôle des
+cinq images de développement, les quatre configurations de mesure et
+d'évaluation, l'analyse des erreurs, la politique à deux étapes et la
+génération du tableau récapitulatif. Le notebook \code{notebook.ipynb} a été
+exécuté et conserve ses sorties ; il réutilise les résultats sauvegardés par
+défaut et permet de relancer le pipeline en positionnant
+\code{RUN_PIPELINE = True}.
+
+\subsection{Limites expérimentales}
+
+\begin{itemize}
+  \item \textbf{Matériel.} Les mesures sont réalisées sur un seul CPU, sans
+  GPU. Les temps absolus ne sont pas transposables à une autre machine ou à un
+  GPU ; la comparaison relative entre configurations reste valable sur ce
+  matériel.
+  \item \textbf{Répétabilité des temps.} Une seule campagne de mesure par
+  configuration est rapportée. La médiane et le P90 décrivent la distribution
+  sur les 100 images, mais ne remplacent pas des répétitions indépendantes avec
+  intervalles de confiance.
+  \item \textbf{Support de \emph{dog}.} Avec 7 instances seulement, l'AP de
+  cette classe est très instable. La macro-moyenne, qui lui donne le même poids
+  qu'à \emph{person} et \emph{car}, doit être lue avec prudence.
+  \item \textbf{Préentraînement COCO.} Les poids utilisés sont préentraînés sur
+  COCO et le test local est extrait de \code{val2017}. Cette évaluation est
+  pédagogique et standard pour comparer des détecteurs préentraînés, mais elle
+  ne constitue pas un test indépendant du préentraînement.
+  \item \textbf{Politique à deux étapes.} L'incertitude repose sur une seule
+  heuristique (confiance maximale) et le gain au test est faible.
+\end{itemize}
+
+\subsection{Licences et données personnelles}
+
+Les annotations et les images COCO ont des conditions de licence distinctes ;
+les poids sont téléchargés depuis les distributions Ultralytics et torchvision
+et ne sont pas inclus dans le dépôt. Les données volumineuses et les poids ne
+sont pas versionnés. Le projet n'effectue pas de reconnaissance biométrique :
+les images servent uniquement à évaluer des boîtes d'objets et les
+visualisations sont limitées à des identifiants de scène et des boîtes.
+
+% ============================================================
+\section{Préparation à la soutenance}
+% ============================================================
+
+\textbf{Question de la fiche : pourquoi un temps mesuré sur une seule image
+et sans échauffement peut-il être trompeur ?}
+
+Un seul passage dépend fortement de la variance du système (ordonnancement,
+cache, charge machine, première allocation mémoire) et ne permet pas d'estimer
+la médiane ni le P90. Sans échauffement, le premier appel inclut des coûts non
+représentatifs : initialisation des noyaux ou compilations, chargement
+paresseux des bibliothèques, allocation de mémoire. Un seul exemple peut donc
+surestimer ou sous-estimer le régime établi. Le protocole réalise un
+échauffement non compté, puis mesure chaque image des 100 images de
+développement et rapporte moyenne, médiane et P90.
+
+\textbf{Questions probables.}
+\begin{itemize}
+  \item Pourquoi ne pas retenir Faster R-CNN-640, qui a le meilleur AP ?
+  Parce que son gain de 0,006 point d'AP50 macro coûte environ 15 fois la
+  latence médiane de YOLO11n-640 et 337~Mo de mémoire supplémentaire.
+  \item Pourquoi l'AP de \emph{dog} est-il peu fiable ? Le test ne contient que
+  7 instances ; un ou deux appariements changent fortement le score.
+  \item Pourquoi la politique à deux étapes n'apporte-t-elle presque rien au
+  test ? Le routage fondé sur la confiance maximale n'est pas calibré et les
+  images routées ne sont pas nécessairement celles où Faster R-CNN corrige
+  suffisamment d'erreurs.
+\end{itemize}
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+
+Sur le matériel CPU testé, YOLO11n-640 constitue le meilleur compromis
+conditionnel entre qualité et temps : AP50 macro de 0,789, médiane de 123,1~ms
+et pic mémoire de 739~Mo. Faster R-CNN-640 reste le plus précis (0,795) mais
+son coût temporel et mémoire est disproportionné pour un gain minime, tandis
+que YOLO11n-320 est le plus rapide (51,4~ms) au prix d'une baisse notable de
+qualité. La politique à deux étapes du membre 2 est fonctionnelle et
+reproductible, mais son gain au test est marginal et sa queue de latence est
+élevée. Les limites liées au support de \emph{dog}, à l'absence de GPU et au
+caractère préentraîné sur COCO sont explicitement documentées.
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\begin{thebibliography}{9}
+\bibitem{lin2014coco}
+T.-Y. Lin, M. Maire, S. Belongie, J. Hays, P. Perona, D. Ramanan, P. Dollár et
+C. L. Zitnick, \emph{Microsoft COCO: Common Objects in Context}, ECCV, 2014.
+
+\bibitem{cocoapi}
+COCO API, dépôt officiel et documentation,
+\url{https://github.com/cocodataset/cocoapi} et
+\url{https://cocodataset.org/#download}.
+
+\bibitem{yolo11}
+Ultralytics, \emph{YOLO11 : documentation et modèles préentraînés},
+\url{https://docs.ultralytics.com/models/yolo11/}.
+
+\bibitem{ren2015faster}
+S. Ren, K. He, R. Girshick et J. Sun, \emph{Faster R-CNN: Towards Real-Time
+Object Detection with Region Proposal Networks}, NeurIPS, 2015.
+
+\bibitem{torchvision}
+PyTorch et TorchVision, \emph{Models and pre-trained weights : Object
+Detection}, \url{https://pytorch.org/vision/stable/models.html}.
+\end{thebibliography}
+
+% ============================================================
+% ANNEXES
+% ============================================================
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\newcommand{\annexname}{Annexe}
+\titleformat{\section}{\Large\bfseries\color{bleu}}{\annexname~\thesection}{0.7em}{}
+
+\section{Contrôle des cinq images de développement}
+\label{ann:cinq}
+
+Superpositions des boîtes de référence pour les cinq premières images de
+développement. Chaque légende indique l'identifiant COCO et le nombre
+d'annotations des classes étudiées.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.31\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000000139.jpg}
+\caption{ID 139 : 2 person.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000000724.jpg}
+\caption{ID 724 : 1 car.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000000785.jpg}
+\caption{ID 785 : 1 person.}
+\end{subfigure}
+
+\vspace{0.5cm}
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000000872.jpg}
+\caption{ID 872 : 2 person.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000000885.jpg}
+\caption{ID 885 : 8 person.}
+\end{subfigure}
+\caption{Galerie des cinq images de développement contrôlées.}
+\label{fig:galerie-dev}
+\end{figure}
+
+\section{Galerie complète des dix cas d'échec}
+\label{ann:erreurs}
+
+Les dix images ci-dessous correspondent aux lignes du tableau~\ref{tab:10-cas}
+pour YOLO11n-640. Les couleurs distinguent les annotations de référence
+(vert) et les prédictions (rouge).
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000039484.jpg}
+\caption{ID 39484 : 17 manqués / 24.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000017959.jpg}
+\caption{ID 17959 : 13 manqués / 13.}
+\end{subfigure}
+
+\vspace{0.4cm}
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000024021.jpg}
+\caption{ID 24021 : 13 manqués / 13.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000036494.jpg}
+\caption{ID 36494 : 13 manqués / 13.}
+\end{subfigure}
+\caption{Cas 1 à 4 des dix erreurs de YOLO11n-640.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000037689.jpg}
+\caption{ID 37689 : 13 manqués / 13.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000039405.jpg}
+\caption{ID 39405 : 13 manqués / 13.}
+\end{subfigure}
+
+\vspace{0.4cm}
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000052412.jpg}
+\caption{ID 52412 : 13 manqués / 13.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000031118.jpg}
+\caption{ID 31118 : 12 manqués / 15.}
+\end{subfigure}
+\caption{Cas 5 à 8 des dix erreurs de YOLO11n-640.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000033854.jpg}
+\caption{ID 33854 : 12 manqués / 17.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\linewidth}
+\centering
+\includegraphics[width=\linewidth]{000000019109.jpg}
+\caption{ID 19109 : 11 manqués / 13 et 1 FP.}
+\end{subfigure}
+\caption{Cas 9 et 10 des dix erreurs de YOLO11n-640.}
+\end{figure}
+
+\section{Arborescence et commandes utiles}
+
+\begin{lstlisting}[language=bash]
+# preparation des donnees et controle des cinq images
+python membre1/preparer_donnees.py
+python membre1/verifier_cinq_dev.py
+
+# mesure des quatre configurations
+python membre1/mesure.py yolo 320
+python membre1/mesure.py yolo 640
+python membre1/mesure.py rcnn 320
+python membre1/mesure.py rcnn 640
+
+# predictions, AP50 et analyse des erreurs
+python membre1/sauver_detections.py yolo 320
+python membre1/evaluer.py yolo 320
+python membre1/analyser_echecs.py yolo 320
+
+# politique a deux etapes (membre 2)
+python membre2/politique_2_etapes.py
+
+# tableau recapitulatif
+python membre1/completer_tableau.py
+\end{lstlisting}
+
+Les sorties finales sont :
+\begin{itemize}
+  \item \code{resultats_detail.csv} et \code{resultats_temps.csv} ;
+  \item \code{membre1/ap_test.csv} et les fichiers
+  \code{membre1/analyse_echecs_*.csv} ;
+  \item \code{membre2/resultats_2_etapes.json} et
+  \code{membre1/controle_cinq_dev.csv}.
+\end{itemize}
+Le rapport Markdown de référence est \code{rapport.md}.
+
+\end{document}

@@ -1,0 +1,33 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{Résumé}{i}{Doc-Start}%
+\contentsline {section}{\numberline {1}Introduction et objectifs}{1}{section.1}%
+\contentsline {section}{\numberline {2}Corpus et protocole de séparation}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Source et périmètre}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Sélection déterministe des 300 images}{1}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Quasi-doublons et régions \texttt {iscrowd}}{1}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Contrôle des cinq images de développement}{2}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Systèmes comparés et métrologie}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Détecteurs et résolutions}{2}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Protocole de mesure du temps}{3}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Métriques et matériel}{3}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Résultats expérimentaux}{3}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Effectifs du test local}{3}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Qualité, temps et mémoire}{4}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Lecture du compromis et configuration retenue}{4}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Extension membre 2 : politique en deux étapes}{5}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Principe et algorithme}{5}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Résultats de la politique}{6}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Limites de la politique}{6}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Analyse des erreurs et cas limites}{7}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Méthode et bilan automatique}{7}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Dix cas analysés visuellement}{8}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Enseignements}{9}{subsection.6.3}%
+\contentsline {section}{\numberline {7}Reproductibilité, limites et considérations pratiques}{9}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Pipeline reproductible}{9}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Limites expérimentales}{10}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Licences et données personnelles}{10}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Préparation à la soutenance}{10}{section.8}%
+\contentsline {section}{\numberline {9}Conclusion}{11}{section.9}%
+\contentsline {section}{\numberline {A}Contrôle des cinq images de développement}{11}{appendix.A}%
+\contentsline {section}{\numberline {B}Galerie complète des dix cas d'échec}{11}{appendix.B}%
+\contentsline {section}{\numberline {C}Arborescence et commandes utiles}{11}{appendix.C}%
