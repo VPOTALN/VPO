@@ -5,6 +5,8 @@ from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 
 modele, taille = sys.argv[1], int(sys.argv[2])
+if modele not in {"yolo", "rcnn"} or taille not in {320, 640}:
+    raise SystemExit("Usage : python membre1/evaluer.py yolo|rcnn 320|640")
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 with contextlib.redirect_stdout(io.StringIO()):
     gt = COCO("data/annotations/instances_val2017.json")
@@ -52,5 +54,15 @@ for c, nom in CATS.items():
 moy = sum(aps.values()) / 3
 ligne = [modele, taille, round(aps["person"], 3), round(aps["car"], 3), round(aps["dog"], 3), round(moy, 3)]
 print(ligne)
-with open("ap.csv", "a", newline="") as f:
-    csv.writer(f).writerow(ligne)
+sortie = Path("membre1/ap_test.csv")
+colonnes = ["modele", "taille", "ap50_person", "ap50_car", "ap50_dog", "ap50_macro"]
+anciens = []
+if sortie.exists() and sortie.stat().st_size:
+    with open(sortie, newline="", encoding="utf-8") as f:
+        anciens = [row for row in csv.DictReader(f)
+                   if (row["modele"], row["taille"]) != (modele, str(taille))]
+with open(sortie, "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(colonnes)
+    writer.writerows([[row[column] for column in colonnes] for row in anciens])
+    writer.writerow(ligne)

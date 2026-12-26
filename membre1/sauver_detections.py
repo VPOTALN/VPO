@@ -4,6 +4,8 @@ from PIL import Image
 from pycocotools.coco import COCO
 
 modele, taille = sys.argv[1], int(sys.argv[2])
+if modele not in {"yolo", "rcnn"} or taille not in {320, 640}:
+    raise SystemExit("Usage : python membre1/sauver_detections.py yolo|rcnn 320|640")
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 with contextlib.redirect_stdout(io.StringIO()):
     gt = COCO("data/annotations/instances_val2017.json")
@@ -33,16 +35,21 @@ else:
 first = Image.open(Path("data/test") / gt.loadImgs(ids[0])[0]["file_name"]).convert("RGB")
 for _ in range(3):            # échauffement, non compté
     run(first)
+if dev == "cuda":
+    torch.cuda.synchronize()
 
 resultat = {"model": modele, "size": taille, "device": dev, "images": {}}
 for n, i in enumerate(ids, 1):
     img = Image.open(Path("data/test") / gt.loadImgs(i)[0]["file_name"]).convert("RGB")
     t = time.perf_counter()
     dets = run(img)
+    if dev == "cuda":
+        torch.cuda.synchronize()
     ms = (time.perf_counter() - t) * 1000
     resultat["images"][str(i)] = {"ms": round(ms, 1), "dets": [[round(v, 2) for v in x] for x in dets]}
     if n % 50 == 0:
         print(n, "/", len(ids))
 
-Path(f"detections_{modele}_{taille}.json").write_text(json.dumps(resultat))
-print("Sauvegardé : detections_" + modele + "_" + str(taille) + ".json")
+sortie = Path("membre1") / f"detections_{modele}_{taille}.json"
+sortie.write_text(json.dumps(resultat), encoding="utf-8")
+print("Sauvegardé :", sortie)

@@ -1,0 +1,11 @@
+{
+  "systeme": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "processeur": "AMD Ryzen 7 PRO 5850U with Radeon Graphics",
+  "cpu_logiques": 16,
+  "ram_totale_mb": 7963,
+  "device_inference": "cpu",
+  "torch": "2.5.1+cpu",
+  "torch_cuda": null,
+  "torchvision": "0.20.1+cpu",
+  "ultralytics": "8.3.0"
+}

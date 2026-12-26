@@ -1,0 +1,11 @@
+image_id,n_gt,n_predictions_score_ge_0_5,n_predictions_after_crowd_filter,predictions_ignored_as_crowd,false_negatives,false_positives,matched,min_matched_iou,min_matched_confidence,case_type,description
+39405,13,12,2,10,13,2,0,,,échec,"13 objet(s) manqué(s), 2 fausse(s) détection(s)"
+39484,24,21,21,0,9,6,15,0.6358203216915406,0.51,échec,"9 objet(s) manqué(s), 6 fausse(s) détection(s)"
+31118,15,15,15,0,7,7,8,0.5319176435182543,0.65,échec,"7 objet(s) manqué(s), 7 fausse(s) détection(s)"
+24021,13,19,0,19,13,0,0,,,échec,"13 objet(s) manqué(s), 0 fausse(s) détection(s)"
+37689,13,15,0,15,13,0,0,,,échec,"13 objet(s) manqué(s), 0 fausse(s) détection(s)"
+52412,13,53,0,53,13,0,0,,,échec,"13 objet(s) manqué(s), 0 fausse(s) détection(s)"
+36494,13,17,2,15,12,1,1,0.5631527120473799,0.5,échec,"12 objet(s) manqué(s), 1 fausse(s) détection(s)"
+17959,13,5,1,4,12,0,1,0.6800613594061007,0.93,échec,"12 objet(s) manqué(s), 0 fausse(s) détection(s)"
+49759,13,18,5,13,10,2,3,0.7087223495617548,0.97,échec,"10 objet(s) manqué(s), 2 fausse(s) détection(s)"
+33854,17,17,17,0,6,6,11,0.5979460901453847,0.66,échec,"6 objet(s) manqué(s), 6 fausse(s) détection(s)"

@@ -1,0 +1,24 @@
+{
+  "policy": "YOLO11n-320; route uncertain images to FasterRCNN-640",
+  "device": "cpu",
+  "peak_process_rss_mb": 951.9,
+  "peak_cuda_allocated_mb": 0.0,
+  "route_budget_validation": 0.25,
+  "uncertainty_threshold_from_validation": 0.5384336113929749,
+  "validation": {
+    "routed_images": 25,
+    "route_fraction": 0.25,
+    "ap50_fast_only": 0.5268402468680796,
+    "ap50_two_stage": 0.6225160327576367,
+    "mean_latency_ms_two_stage": 613.5407968000072
+  },
+  "test": {
+    "routed_images": 47,
+    "route_fraction": 0.235,
+    "ap50_fast_only": 0.6526528193717667,
+    "ap50_two_stage": 0.6560412415265409,
+    "mean_latency_ms_two_stage": 668.0737108099995,
+    "latency_median_ms_two_stage": 92.39085850003903,
+    "latency_p90_ms_two_stage": 2604.5019129996945
+  }
+}

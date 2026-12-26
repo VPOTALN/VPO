@@ -1,0 +1,5 @@
+modele,taille,device,moyenne_ms,mediane_ms,p90_ms,images_par_seconde,ram_pic_mb,vram_pic_mb
+yolo,320,cpu,56.3,51.4,71.4,17.8,662,0
+yolo,640,cpu,137.4,123.1,189.2,7.3,739,0
+rcnn,320,cpu,883.6,827.0,1093.5,1.1,828,0
+rcnn,640,cpu,1922.9,1887.4,2382.2,0.5,1076,0
